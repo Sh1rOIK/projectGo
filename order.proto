@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "projectGo/gen/order";
+
+service OrderService{
+    rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+}
+
+message CreateOrderRequest{
+    string user_id = 1;
+    string from_address = 2;
+    string to_address = 3;
+    double price = 4;
+}
+
+message CreateOrderResponse{
+    string order_id = 1;
+    string status = 2;
+    string message = 3;
+}
